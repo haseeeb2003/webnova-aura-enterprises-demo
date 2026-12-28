@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 :root {
+  --font-bricolage: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-dm-sans: "DM Sans", system-ui, sans-serif;
+  --font-geist: "Geist", system-ui, sans-serif;
+  --font-newsreader: "Newsreader", Georgia, serif;
   --brand-accent: #ff5a36;
   --brand-accent-strong: #ff4d1a;
   --bg-cream: #faf8f4;

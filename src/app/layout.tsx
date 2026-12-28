@@ -1,39 +1,13 @@
+/* eslint-disable @next/next/no-page-custom-font */
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, DM_Sans, Geist, Newsreader } from "next/font/google";
 import "./globals.css";
 import { getSiteContent } from "@/lib/cms/repository";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { JsonLdScript } from "@/components/seo/JsonLdScript";
 import { AmbientColorCanvas } from "@/components/ui/AmbientColorCanvas";
 
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-bricolage",
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-
-const geist = Geist({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-geist",
-  display: "swap",
-});
-
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  weight: ["400", "500", "600"],
-  variable: "--font-newsreader",
-  display: "swap",
-});
+const GOOGLE_FONTS_HREF =
+  "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Geist:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap";
 
 export const dynamic = "force-dynamic";
 
@@ -55,7 +29,6 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} ${dmSans.variable} ${geist.variable} ${newsreader.variable}`}
       style={
         {
           "--brand-accent": accent,
@@ -65,6 +38,9 @@ export default async function RootLayout({
     >
       <head>
         <link rel="icon" href={faviconHref} />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href={GOOGLE_FONTS_HREF} />
         <JsonLdScript bundle={bundle} />
       </head>
       <body className="relative font-sans bg-cream text-ink antialiased selection:bg-[#FFE27A] selection:text-[#141414]">
