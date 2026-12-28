@@ -272,10 +272,34 @@ export function BuzzyFooter({ brand, pages, contact }: BuzzyFooterProps) {
               </li>
               <li>
                 <Link
+                  href="/portfolio"
+                  className="hover:text-[var(--brand-accent,#FF5A36)] transition-colors"
+                >
+                  Concept Portfolio
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/blog"
+                  className="hover:text-[var(--brand-accent,#FF5A36)] transition-colors"
+                >
+                  Studio Insights
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/process"
                   className="hover:text-[var(--brand-accent,#FF5A36)] transition-colors"
                 >
                   Process &amp; FAQ
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/contact"
+                  className="hover:text-[var(--brand-accent,#FF5A36)] transition-colors"
+                >
+                  Project Enquiry
                 </Link>
               </li>
               <li>
@@ -303,18 +327,34 @@ export function BuzzyFooter({ brand, pages, contact }: BuzzyFooterProps) {
               </li>
               <li>
                 <Link
-                  href="/portfolio"
+                  href="/services/business-websites"
                   className="hover:text-[var(--brand-accent,#FF5A36)] transition-colors"
                 >
-                  Concept Portfolio
+                  Business Websites
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/contact"
+                  href="/services/landing-pages-and-funnels"
                   className="hover:text-[var(--brand-accent,#FF5A36)] transition-colors"
                 >
-                  Project Enquiry
+                  Landing Pages &amp; Funnels
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/ecommerce-setup"
+                  className="hover:text-[var(--brand-accent,#FF5A36)] transition-colors"
+                >
+                  E-Commerce Setup
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/website-redesign-and-maintenance"
+                  className="hover:text-[var(--brand-accent,#FF5A36)] transition-colors"
+                >
+                  Redesign, SEO &amp; Maintenance
                 </Link>
               </li>
             </ul>

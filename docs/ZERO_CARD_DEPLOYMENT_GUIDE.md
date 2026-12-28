@@ -1,6 +1,6 @@
-# Zero-Budget (`PKR 0` / No Credit Card) Deployment & Sovereign Owner Handover Guide
+# Zero-Budget (`PKR 0` / No Credit Card) Deployment & Sovereign Owner Handover Guide (V2)
 
-This guide gives exact, click-by-click instructions to deploy **Webnova Aura Enterprises** on owner-controlled free cloud accounts with **`PKR 0 / USD $0` spend** and **zero credit/debit card details entered anywhere**.
+This guide gives exact, click-by-click instructions to deploy **Webnova Aura Enterprises (V2)**—including all 17 self-hosted `.webp` visuals (`691.4 KB / 0.68 MB`), Inner Service Architecture pages (`/services/[slug]`), the Editorial Blog Publishing Studio (`/blog` & `/blog/[slug]`), and the focused Modal/Wizard Owner Control Panel (`/admin`)—on owner-controlled free cloud accounts with **`PKR 0 / USD $0` spend** and **zero credit/debit card details entered anywhere**.
 
 > **Golden Rule of Owner Sovereignty:**  
 > Every account below (**GitHub**, **Supabase**, **Netlify**, and **Vercel**) must be registered under the **Owner's own email address** (or transferred directly to the Owner's account upon acceptance) so the agency never depends on an external developer's billing or login credentials.
@@ -12,7 +12,7 @@ This guide gives exact, click-by-click instructions to deploy **Webnova Aura Ent
 Before deploying to cloud hosts, review [`docs/HOSTING_TERMS_AND_FREE_LIMITS_2026-12-28.md`](HOSTING_TERMS_AND_FREE_LIMITS_2026-12-28.md):
 
 - **Netlify Free Plan (`*.netlify.app`):** `$0`, no credit card required; permits **both demonstration builds and commercial business websites** within its 300-credit monthly free allowance.
-- **Vercel Hobby Plan (`*.vercel.app`):** `$0`, no credit card required; strictly restricted by Vercel's Fair Use Policy to **personal, non-commercial use and technical evaluation demos**. Use Vercel Hobby **only** for non-commercial assignment evaluation; if launching commercially later without paying `$20/month` for Vercel Pro, host production traffic on **Netlify Free** (or upgrade appropriately).
+- **Vercel Hobby Plan (`*.vercel.app`):** `$0`, no credit card required; strictly restricted by Vercel's Fair Use Policy to **personal, non-commercial use and technical evaluation demos**. Use Vercel Hobby **only** for non-commercial assignment evaluation; if launching commercially later without paying `$20/month` for Vercel Pro, serve production commercial traffic on **Netlify Free** (or upgrade appropriately).
 
 ---
 
@@ -25,7 +25,7 @@ Before deploying to cloud hosts, review [`docs/HOSTING_TERMS_AND_FREE_LIMITS_202
 3. Set:
    - **Repository name:** `webnova-aura-demo`
    - **Visibility:** `Private` (recommended for commercial source protection) or `Public` (both work identically on Netlify Free and Vercel Hobby at `$0`).
-   - Leave *"Initialize this repository with a README"* **unchecked** (the project already includes `README.md` and `.gitignore`).
+   - Leave *"Initialize this repository with a README"* **unchecked** (the project already includes `README.md`, `public/images/*.webp`, and `.gitignore`).
 4. Click **Create repository**.
 5. From your local computer inside `webnova-aura-demo/`, push the source code (confirming `.env.local` and `.local-data/` remain ignored by `.gitignore`):
 
@@ -34,7 +34,7 @@ git init
 git branch -M main
 git status   # Verify NO .env, .env.local, or .local-data files are staged!
 git add .
-git commit -m "chore: initial Webnova Aura Enterprises zero-budget agency platform"
+git commit -m "chore: Webnova Aura Enterprises V2 zero-budget agency platform & blog studio"
 git remote add origin https://github.com/<OWNER_GITHUB_USERNAME>/webnova-aura-demo.git
 git push -u origin main
 ```
@@ -73,10 +73,10 @@ If the build was staged in a developer's GitHub repository first:
    ```
 3. Copy the entire SQL file contents, paste them into the Supabase **SQL Editor**, and click **Run** (`Ctrl+Enter`).
 4. Confirm the result pane shows **`Success. No rows returned`** (or seed confirmation). This single idempotent migration creates:
-   - Public CMS content storage seeded with the complete `Webnova Aura Enterprises` demo bundle,
+   - Public CMS JSONB content storage compatible with the full V2 `SiteContentBundle` (including inner service architecture layers, `blogPosts` with `published`/`draft` status, and sample `testimonials`),
    - The `public.enquiries` table with `INSERT`-only anonymous policy and authenticated-admin-only `SELECT / UPDATE / DELETE` policies,
    - The `public.admin_users` allowlist table and Row Level Security helper functions,
-   - Public storage policies (if media uploads are used).
+   - Public storage policies for optional owner media uploads (note that all 17 baseline `.webp` visuals are already bundled locally inside `public/images/` at zero database/storage cost!).
 
 ### 2.3 Create the First Owner Admin User in Supabase Auth
 
@@ -94,7 +94,7 @@ If the build was staged in a developer's GitHub repository first:
    VALUES ('owner@yourdomain.com', 'owner')
    ON CONFLICT (email) DO UPDATE SET role = 'owner';
    ```
-   *(You can also view or manage rows visually under **Table Editor → `admin_users`**.)*
+   *(You can also view or manage additional admin emails later inside `/admin` → **Access & Security** or **Table Editor → `admin_users`**.)*
 
 ### 2.4 Copy ONLY the Public URL & Anon Key (Never `service_role`!)
 
@@ -117,16 +117,17 @@ If the build was staged in a developer's GitHub repository first:
    - **Branch to deploy:** `main`
    - **Build command:** `npm run build`
    - **Publish directory:** `.next` (managed automatically by Netlify's Next.js runtime)
-5. Click **Add environment variables** (before clicking Deploy) and add these **3 variables**:
+5. Click **Add environment variables** (before clicking Deploy) and configure:
 
-| Key | Value |
-| :--- | :--- |
-| `NEXT_PUBLIC_SITE_URL` | `https://<your-chosen-subdomain>.netlify.app` *(no trailing slash)* |
-| `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase Project URL (`https://<project-ref>.supabase.co`) |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Your Supabase `anon` `public` key |
+| Key | Value | Purpose |
+| :--- | :--- | :--- |
+| `NEXT_PUBLIC_SITE_URL` | `https://<your-chosen-subdomain>.netlify.app` *(no trailing slash)* | Canonical base URL for SSR metadata, Open Graph & `/sitemap.xml` |
+| `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase Project URL (`https://<project-ref>.supabase.co`) | Connects SSR pages & `/admin` to your Supabase Free database |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Your Supabase `anon` `public` key | Safe RLS-enforced client/SSR key |
+| `ENABLE_EVALUATOR_LOGIN_CARD` | `false` *(for private owner production)* or `true` *(only during assignment evaluation review)* | Runtime toggle controlling whether `/admin/login` displays the Evaluator Quick-Access Credentials helper card |
 
 6. Click **Deploy webnova-aura-demo**.
-7. *(Optional Subdomain Rename)* Once the first build finishes (~2 minutes), go to **Site configuration → General → Site details → Change site name** and set a clean name such as `webnova-aura-demo` (giving `https://webnova-aura-demo.netlify.app`).
+7. *(Optional Subdomain Rename)* Once the first build finishes (~2 minutes), go to **Site configuration → General → Site details → Change site name** and set a clean name such as `webnova-aura-demo` (`https://webnova-aura-demo.netlify.app`).
    - If you changed the subdomain name, update `NEXT_PUBLIC_SITE_URL` under **Site configuration → Environment variables** to match the exact final URL and click **Deploys → Trigger deploy → Deploy site**.
 
 ---
@@ -140,13 +141,14 @@ If the build was staged in a developer's GitHub repository first:
 3. Confirm Framework Preset is **Next.js** (auto-detected alongside `vercel.json`):
    - **Build Command:** `npm run build`
    - **Install Command:** `npm install`
-4. Expand **Environment Variables** and add these **3 variables** (for Production, Preview, and Development):
+4. Expand **Environment Variables** and add these variables (for Production, Preview, and Development):
 
 | Name | Value |
 | :--- | :--- |
 | `NEXT_PUBLIC_SITE_URL` | `https://<your-project-name>.vercel.app` *(update & redeploy once exact `.vercel.app` URL is assigned, no trailing slash)* |
 | `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase Project URL (`https://<project-ref>.supabase.co`) |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Your Supabase `anon` `public` key |
+| `ENABLE_EVALUATOR_LOGIN_CARD` | `false` *(or `true` strictly during temporary evaluation review; set to `false` upon owner handover)* |
 
 5. Click **Deploy**.
 6. Once deployed (~90 seconds), confirm the exact assigned `https://*.vercel.app` URL matches `NEXT_PUBLIC_SITE_URL`. If different, update `NEXT_PUBLIC_SITE_URL` under **Project → Settings → Environment Variables** and click **Deployments → `⋯` → Redeploy**.
@@ -161,24 +163,20 @@ Never send passwords inside Git commits, README files, unencrypted email threads
 
 1. **Direct Owner Registration Preferred:**
    - Whenever possible, the Owner creates their own GitHub, Supabase, Netlify, and Vercel accounts directly during a screen-share session so the developer never sees the Owner's master account passwords.
-2. **Encrypted One-Time Secret Delivery (If Bootstrap Admin Created by Developer):**
-   - Share initial `/admin` login details exclusively via an end-to-end encrypted password manager vault share (e.g., **Bitwarden Send** with expiration = `24 hours`, max access count = `1`, password-protected) or an in-person / verified voice call handover.
+2. **Disable Temporary Evaluator Helper & Share Secrets Encrypted:**
+   - If `ENABLE_EVALUATOR_LOGIN_CARD=true` was enabled during technical grading, set `ENABLE_EVALUATOR_LOGIN_CARD=false` (and remove any temporary demo login env vars) in Netlify and Vercel before final owner sign-off.
+   - Share initial `/admin` login details exclusively via an end-to-end encrypted vault share (e.g., **Bitwarden Send** with expiration = `24 hours`, max access count = `1`, password-protected) or an in-person / verified voice call handover.
 3. **Mandatory First-Day Password Rotation by Owner:**
    - Immediately upon receiving access, the Owner logs in and rotates:
      1. **GitHub** password & verifies Owner 2FA devices,
      2. **Supabase** account password, database master password (**Project Settings → Database → Reset database password**), and `/admin` user password (**Authentication → Users**),
      3. **Netlify** & **Vercel** account passwords / OAuth session tokens.
 4. **Collaborator & Token Audit:**
-   - Owner checks:
-     - **GitHub → Repo → Settings → Collaborators & Deploy keys**
-     - **Supabase → Organization Settings → Team** and **Table Editor → `admin_users`**
-     - **Netlify → Team settings → Members**
-     - **Vercel → Settings → Members**
-   - Remove any temporary developer emails so the Owner holds **100% exclusive administrative control**.
-5. **Post-Handover Live Verification:**
-   - Run the automated verifier against both live HTTPS URLs:
+   - Owner checks **GitHub Collaborators/Deploy keys**, **Supabase Team & `public.admin_users`**, **Netlify Team Members**, and **Vercel Members**, removing any temporary developer emails so the Owner holds **100% exclusive administrative control**.
+5. **Post-Handover Live V2 Verification:**
+   - Run the expanded V2 automated verifier against both live HTTPS URLs (verifying inner service pages, blog routes, `404` draft privacy, dynamic `/sitemap.xml`, mandatory badges, and auth barriers):
      ```bash
      VERIFY_BASE_URL=https://<your-site>.netlify.app npm run verify
      VERIFY_BASE_URL=https://<your-site>.vercel.app npm run verify
      ```
-   - Sign in at `/admin`, download an initial **Full JSON Backup** (`webnova-backup-initial.json`), and archive it safely.
+   - Sign in at `/admin`, download an initial **Full V2 JSON Backup** (`webnova-backup-initial.json`, `schemaVersion: "2.0.0"`), and archive it safely.

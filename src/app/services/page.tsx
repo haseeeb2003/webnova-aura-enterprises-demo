@@ -3,7 +3,9 @@ import { getSiteContent } from "@/lib/cms/repository";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { KringleNavbar } from "@/components/layout/KringleNavbar";
 import { ServicesBentoSection } from "@/components/sections/ServicesBentoSection";
+import { BeforeAfterRedesignSlider } from "@/components/sections/BeforeAfterRedesignSlider";
 import { StickyProcessSection } from "@/components/sections/StickyProcessSection";
+import { FeaturedBlogsStrip } from "@/components/blog/FeaturedBlogsStrip";
 import { CoralMarqueeCta } from "@/components/sections/CoralMarqueeCta";
 import { BuzzyFooter } from "@/components/layout/BuzzyFooter";
 
@@ -26,7 +28,9 @@ export default async function ServicesPage() {
           services={bundle.services}
           standalone
         />
+        <BeforeAfterRedesignSlider pages={bundle.pages} />
         <StickyProcessSection pages={bundle.pages} steps={bundle.processSteps} />
+        <FeaturedBlogsStrip pages={bundle.pages} posts={bundle.blogPosts} limit={3} />
         <CoralMarqueeCta
           pages={bundle.pages}
           contact={bundle.contact}

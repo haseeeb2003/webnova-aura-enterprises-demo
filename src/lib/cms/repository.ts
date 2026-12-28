@@ -1,9 +1,14 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { DEFAULT_SITE_BUNDLE, MANDATORY_DEMO_BADGE } from "@/lib/cms/default-seed";
+import {
+  DEFAULT_SITE_BUNDLE,
+  MANDATORY_DEMO_BADGE,
+  MANDATORY_SAMPLE_TESTIMONIAL_BADGE,
+} from "@/lib/cms/default-seed";
 import { createSupabaseServerClient, isSupabaseConfigured } from "@/lib/supabase/server";
 import type {
+  BlogPostItem,
   BrandSettings,
   ContactSettings,
   EnquiryItem,
@@ -16,6 +21,7 @@ import type {
   SeoSettings,
   ServiceItem,
   SiteContentBundle,
+  TestimonialItem,
 } from "@/types/cms";
 
 interface LocalCmsStore {
@@ -41,25 +47,81 @@ function sortByOrderIndex<T extends { orderIndex: number }>(items: T[]): T[] {
 }
 
 function normalizePortfolioItems(items: PortfolioItem[]): PortfolioItem[] {
+  const defaultById = new Map(DEFAULT_SITE_BUNDLE.portfolio.map((p) => [p.id, p]));
   return sortByOrderIndex(
-    items.map((item, idx) => ({
-      ...item,
-      orderIndex: typeof item.orderIndex === "number" ? item.orderIndex : idx + 1,
-      isVisible: item.isVisible !== false,
-      demoBadge:
-        typeof item.demoBadge === "string" && item.demoBadge.trim().length > 0
-          ? item.demoBadge.trim()
-          : MANDATORY_DEMO_BADGE,
-    }))
+    items.map((item, idx) => {
+      const seedMatch = defaultById.get(item.id);
+      return {
+        ...(seedMatch ?? {}),
+        ...item,
+        imageUrl: item.imageUrl || seedMatch?.imageUrl || "",
+        orderIndex: typeof item.orderIndex === "number" ? item.orderIndex : idx + 1,
+        isVisible: item.isVisible !== false,
+        demoBadge:
+          typeof item.demoBadge === "string" && item.demoBadge.trim().length > 0
+            ? item.demoBadge.trim()
+            : MANDATORY_DEMO_BADGE,
+      };
+    })
   );
 }
 
 function normalizeServiceItems(items: ServiceItem[]): ServiceItem[] {
+  const defaultById = new Map(DEFAULT_SITE_BUNDLE.services.map((s) => [s.id, s]));
+  return sortByOrderIndex(
+    items.map((item, idx) => {
+      const seedMatch = defaultById.get(item.id);
+      return {
+        ...(seedMatch ?? {}),
+        ...item,
+        imageUrl: item.imageUrl || seedMatch?.imageUrl || "",
+        architectureLayers:
+          Array.isArray(item.architectureLayers) && item.architectureLayers.length > 0
+            ? item.architectureLayers
+            : seedMatch?.architectureLayers ?? [],
+        idealFor:
+          Array.isArray(item.idealFor) && item.idealFor.length > 0
+            ? item.idealFor
+            : seedMatch?.idealFor ?? [],
+        timelinePhases:
+          Array.isArray(item.timelinePhases) && item.timelinePhases.length > 0
+            ? item.timelinePhases
+            : seedMatch?.timelinePhases ?? [],
+        serviceFaqs:
+          Array.isArray(item.serviceFaqs) && item.serviceFaqs.length > 0
+            ? item.serviceFaqs
+            : seedMatch?.serviceFaqs ?? [],
+        orderIndex: typeof item.orderIndex === "number" ? item.orderIndex : idx + 1,
+        isVisible: item.isVisible !== false,
+      };
+    })
+  );
+}
+
+function normalizeBlogPosts(items: BlogPostItem[]): BlogPostItem[] {
+  return sortByOrderIndex(
+    items.map((item, idx) => ({
+      ...item,
+      orderIndex: typeof item.orderIndex === "number" ? item.orderIndex : idx + 1,
+      status: item.status === "draft" ? "draft" : "published",
+      isFeatured: Boolean(item.isFeatured),
+      tags: Array.isArray(item.tags) ? item.tags : [],
+      keyTakeaways: Array.isArray(item.keyTakeaways) ? item.keyTakeaways : [],
+      sections: Array.isArray(item.sections) ? item.sections : [],
+    }))
+  );
+}
+
+function normalizeTestimonials(items: TestimonialItem[]): TestimonialItem[] {
   return sortByOrderIndex(
     items.map((item, idx) => ({
       ...item,
       orderIndex: typeof item.orderIndex === "number" ? item.orderIndex : idx + 1,
       isVisible: item.isVisible !== false,
+      sampleBadge:
+        typeof item.sampleBadge === "string" && item.sampleBadge.trim().length > 0
+          ? item.sampleBadge.trim()
+          : MANDATORY_SAMPLE_TESTIMONIAL_BADGE,
     }))
   );
 }
@@ -120,12 +182,24 @@ function normalizeBundle(
   const allFaqs = normalizeFaqItems(
     Array.isArray(raw.faqs) ? raw.faqs : defaults.faqs
   );
+  const allBlogPosts = normalizeBlogPosts(
+    Array.isArray(raw.blogPosts) ? raw.blogPosts : defaults.blogPosts
+  );
+  const allTestimonials = normalizeTestimonials(
+    Array.isArray(raw.testimonials) ? raw.testimonials : defaults.testimonials
+  );
 
   return {
     brand,
     pages,
     services: includeHidden ? allServices : allServices.filter((item) => item.isVisible),
     portfolio: includeHidden ? allPortfolio : allPortfolio.filter((item) => item.isVisible),
+    blogPosts: includeHidden
+      ? allBlogPosts
+      : allBlogPosts.filter((post) => post.status === "published"),
+    testimonials: includeHidden
+      ? allTestimonials
+      : allTestimonials.filter((item) => item.isVisible),
     processSteps: includeHidden
       ? allProcessSteps
       : allProcessSteps.filter((item) => item.isVisible),
@@ -237,12 +311,24 @@ export async function getSiteContent(includeHidden = false): Promise<SiteContent
       .select("id, order_index, is_visible, payload, updated_at")
       .order("order_index", { ascending: true });
 
-    const [kvRes, srvRes, portRes, procRes, faqRes] = await Promise.all([
+    const blogQuery = supabase
+      .from("blog_posts")
+      .select("id, slug, order_index, status, payload, updated_at")
+      .order("order_index", { ascending: true });
+
+    const testimonialQuery = supabase
+      .from("testimonials")
+      .select("id, order_index, is_visible, payload, updated_at")
+      .order("order_index", { ascending: true });
+
+    const [kvRes, srvRes, portRes, procRes, faqRes, blogRes, testRes] = await Promise.all([
       supabase.from("site_kv").select("section_key, payload, updated_at"),
       includeHidden ? servicesQuery : servicesQuery.eq("is_visible", true),
       includeHidden ? portfolioQuery : portfolioQuery.eq("is_visible", true),
       includeHidden ? processQuery : processQuery.eq("is_visible", true),
       includeHidden ? faqQuery : faqQuery.eq("is_visible", true),
+      includeHidden ? blogQuery : blogQuery.eq("status", "published"),
+      includeHidden ? testimonialQuery : testimonialQuery.eq("is_visible", true),
     ]);
 
     // Graceful fallback if tables are not migrated yet
@@ -308,6 +394,29 @@ export async function getSiteContent(includeHidden = false): Promise<SiteContent
           }))
         : undefined;
 
+    const mapBlogPosts: BlogPostItem[] | undefined =
+      !blogRes.error &&
+      ((blogRes.data && blogRes.data.length > 0) || initializedSet.has("blogPosts"))
+        ? (blogRes.data ?? []).map((row) => ({
+            ...(row.payload as BlogPostItem),
+            id: String(row.id),
+            slug: String(row.slug),
+            orderIndex: Number(row.order_index),
+            status: row.status === "draft" ? "draft" : "published",
+          }))
+        : undefined;
+
+    const mapTestimonials: TestimonialItem[] | undefined =
+      !testRes.error &&
+      ((testRes.data && testRes.data.length > 0) || initializedSet.has("testimonials"))
+        ? (testRes.data ?? []).map((row) => ({
+            ...(row.payload as TestimonialItem),
+            id: String(row.id),
+            orderIndex: Number(row.order_index),
+            isVisible: Boolean(row.is_visible),
+          }))
+        : undefined;
+
     return normalizeBundle(
       {
         brand: kvMap.get("brand")?.payload as BrandSettings | undefined,
@@ -316,6 +425,8 @@ export async function getSiteContent(includeHidden = false): Promise<SiteContent
         seo: kvMap.get("seo")?.payload as SeoSettings | undefined,
         services: mapServices,
         portfolio: mapPortfolio,
+        blogPosts: mapBlogPosts,
+        testimonials: mapTestimonials,
         processSteps: mapProcess,
         faqs: mapFaqs,
         updatedAt: latestUpdatedAt,
@@ -511,6 +622,75 @@ export async function saveSiteSection<K extends keyof SiteContentBundle>(
     return getSiteContent(true);
   }
 
+  if (section === "blogPosts") {
+    const normalized = normalizeBlogPosts(data as BlogPostItem[]);
+    const keepIds = new Set(normalized.map((item) => item.id));
+    const { data: existingRows, error: fetchErr } = await supabase
+      .from("blog_posts")
+      .select("id");
+    if (fetchErr) throw new Error(fetchErr.message);
+
+    const toDelete = (existingRows ?? [])
+      .map((r) => String(r.id))
+      .filter((id) => !keepIds.has(id));
+    if (toDelete.length > 0) {
+      const { error: delErr } = await supabase.from("blog_posts").delete().in("id", toDelete);
+      if (delErr) throw new Error(delErr.message);
+    }
+
+    if (normalized.length > 0) {
+      const rows = normalized.map((item) => ({
+        id: item.id,
+        slug: item.slug,
+        order_index: item.orderIndex,
+        status: item.status,
+        payload: item,
+        updated_at: nowIso,
+      }));
+      const { error: upsertErr } = await supabase
+        .from("blog_posts")
+        .upsert(rows, { onConflict: "id" });
+      if (upsertErr) throw new Error(upsertErr.message);
+    }
+
+    await markSupabaseCollectionInitialized("blogPosts", nowIso);
+    return getSiteContent(true);
+  }
+
+  if (section === "testimonials") {
+    const normalized = normalizeTestimonials(data as TestimonialItem[]);
+    const keepIds = new Set(normalized.map((item) => item.id));
+    const { data: existingRows, error: fetchErr } = await supabase
+      .from("testimonials")
+      .select("id");
+    if (fetchErr) throw new Error(fetchErr.message);
+
+    const toDelete = (existingRows ?? [])
+      .map((r) => String(r.id))
+      .filter((id) => !keepIds.has(id));
+    if (toDelete.length > 0) {
+      const { error: delErr } = await supabase.from("testimonials").delete().in("id", toDelete);
+      if (delErr) throw new Error(delErr.message);
+    }
+
+    if (normalized.length > 0) {
+      const rows = normalized.map((item) => ({
+        id: item.id,
+        order_index: item.orderIndex,
+        is_visible: item.isVisible,
+        payload: item,
+        updated_at: nowIso,
+      }));
+      const { error: upsertErr } = await supabase
+        .from("testimonials")
+        .upsert(rows, { onConflict: "id" });
+      if (upsertErr) throw new Error(upsertErr.message);
+    }
+
+    await markSupabaseCollectionInitialized("testimonials", nowIso);
+    return getSiteContent(true);
+  }
+
   return getSiteContent(true);
 }
 
@@ -655,7 +835,7 @@ export async function exportFullBackup(): Promise<FullSiteBackup> {
     ...content,
     enquiries,
     exportedAt: new Date().toISOString(),
-    schemaVersion: "1.0.0",
+    schemaVersion: "2.0.0",
   };
 }
 
@@ -682,6 +862,8 @@ export async function restoreFullBackup(
   await saveSiteSection("seo", normalizedContent.seo);
   await saveSiteSection("services", normalizedContent.services);
   await saveSiteSection("portfolio", normalizedContent.portfolio);
+  await saveSiteSection("blogPosts", normalizedContent.blogPosts);
+  await saveSiteSection("testimonials", normalizedContent.testimonials);
   await saveSiteSection("processSteps", normalizedContent.processSteps);
   await saveSiteSection("faqs", normalizedContent.faqs);
 

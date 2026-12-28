@@ -304,11 +304,11 @@ export function ServicesBentoSection({
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 style={{ backgroundColor: service.pastelBg }}
-                className="rounded-[28px] p-2.5 flex flex-col justify-between shadow-card transition-transform duration-300 hover:-translate-y-1 origin-bottom"
+                className="group rounded-[28px] p-2.5 flex flex-col justify-between shadow-card transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 origin-bottom"
               >
                 <div>
                   {/* Top Media / Illustration Frame */}
-                  <div className="aspect-[1/0.86] rounded-[19px] overflow-hidden bg-white/45 relative group border border-[#141414]/[0.06]">
+                  <div className="aspect-[1/0.86] rounded-[19px] overflow-hidden bg-white/55 relative border border-[#141414]/[0.08]">
                     {/* Buzzy Tilted -2deg White Speech-Bubble Sticker Overlay */}
                     {service.stickerText && (
                       <div className="absolute top-3.5 left-3.5 z-10 -rotate-2 pointer-events-none">
@@ -333,13 +333,13 @@ export function ServicesBentoSection({
                       </div>
                     )}
 
-                    {/* Owner Uploaded Image OR Bespoke Architectural UI Vector Preview */}
-                    <div className="w-full h-full group-hover:scale-[1.07] transition-transform duration-500 ease-out">
-                      {service.imageUrl ? (
+                    {/* Owner Uploaded / Bundled WebP Image OR Bespoke Architectural UI Vector Preview */}
+                    <div className="w-full h-full group-hover:scale-[1.07] transition-transform duration-500 ease-out motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+                      {service.imageUrl?.trim() ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
                           src={service.imageUrl}
-                          alt={service.title}
+                          alt={`${service.title} — ${service.stickerText || "Webnova Service Architecture"}`}
                           className="w-full h-full object-cover"
                           loading="lazy"
                         />
@@ -445,16 +445,25 @@ export function ServicesBentoSection({
                   </div>
                 </div>
 
-                {/* Bottom Frosted Deliverable Pill Tags */}
-                <div className="px-3 pb-2 pt-4 flex flex-wrap gap-1.5">
-                  {pillTags.map((tag, tIdx) => (
-                    <span
-                      key={`${service.id}-tag-${tIdx}`}
-                      className="inline-flex items-center h-7 px-3 rounded-full bg-white/65 border border-[#141414]/10 text-[12px] font-semibold text-[#141414]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                {/* Bottom Frosted Deliverable Pill Tags + Prominent Inner Service Architecture CTA */}
+                <div className="px-2.5 pb-2 pt-4 space-y-3">
+                  <div className="flex flex-wrap gap-1.5 px-0.5">
+                    {pillTags.map((tag, tIdx) => (
+                      <span
+                        key={`${service.id}-tag-${tIdx}`}
+                        className="inline-flex items-center h-7 px-3 rounded-full bg-white/70 border border-[#141414]/10 text-[12px] font-semibold text-[#141414]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="w-full inline-flex items-center justify-center rounded-[16px] bg-[#141414] hover:bg-[var(--brand-accent,#FF5A36)] text-white px-3.5 py-2.5 text-[13px] font-bold tracking-[-0.01em] shadow-badge transition-colors duration-200"
+                  >
+                    <span>Explore Service Architecture →</span>
+                  </Link>
                 </div>
               </motion.article>
             );

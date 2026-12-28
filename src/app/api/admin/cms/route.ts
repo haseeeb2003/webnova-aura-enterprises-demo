@@ -14,6 +14,8 @@ const EDITABLE_SECTIONS = [
   "pages",
   "services",
   "portfolio",
+  "blogPosts",
+  "testimonials",
   "processSteps",
   "faqs",
   "contact",
@@ -30,7 +32,10 @@ function revalidateAllPublicPages() {
   revalidatePath("/");
   revalidatePath("/about");
   revalidatePath("/services");
+  revalidatePath("/services/[slug]", "page");
   revalidatePath("/portfolio");
+  revalidatePath("/blog");
+  revalidatePath("/blog/[slug]", "page");
   revalidatePath("/process");
   revalidatePath("/contact");
   revalidatePath("/privacy");
@@ -86,6 +91,8 @@ export async function PUT(request: NextRequest) {
   const expectsArray =
     section === "services" ||
     section === "portfolio" ||
+    section === "blogPosts" ||
+    section === "testimonials" ||
     section === "processSteps" ||
     section === "faqs";
 

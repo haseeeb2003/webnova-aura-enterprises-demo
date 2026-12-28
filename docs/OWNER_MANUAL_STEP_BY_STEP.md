@@ -1,7 +1,7 @@
-# Webnova Aura Enterprises — Step-by-Step Owner Manual
+# Webnova Aura Enterprises — Step-by-Step Owner Manual (V2 Edition)
 
-Welcome to your **Webnova Aura Enterprises** website and **Owner Control Panel**!  
-This manual is written in plain, non-technical language so you (or an authorized member of your team) can confidently update text, branding, services, portfolio concepts, FAQs, contact details, enquiries, SEO settings, and backups **without ever touching code**.
+Welcome to your **Webnova Aura Enterprises** website and **V2 Owner Control Panel**!  
+This manual is written in plain, non-technical language so you (or an authorized member of your team) can confidently manage branding, page copy, deep-dive service blueprints, portfolio concepts, blog articles (`Draft` vs. `Published`), sample testimonial layouts, FAQs, contact details, enquiries, SEO settings, and 1-click backups **without ever touching code**.
 
 ---
 
@@ -10,230 +10,188 @@ This manual is written in plain, non-technical language so you (or an authorized
 | Task | Where to Go |
 | :--- | :--- |
 | **View your live public website** | `https://<your-site-domain>/` |
+| **Browse Inner Service Architecture pages** | `https://<your-site-domain>/services/<service-slug>` (e.g., `/services/business-websites`) |
+| **Browse your Editorial Blog Hub** | `https://<your-site-domain>/blog` |
 | **Sign in to the Owner Control Panel** | `https://<your-site-domain>/admin/login` (or `/admin`) |
-| **Check your XML Sitemap (for Google)** | `https://<your-site-domain>/sitemap.xml` |
+| **Check your Dynamic XML Sitemap (for Google)** | `https://<your-site-domain>/sitemap.xml` |
 | **Check your Search Crawler Rules** | `https://<your-site-domain>/robots.txt` |
 | **Manage Admin Passwords & Database** | [https://supabase.com/dashboard](https://supabase.com/dashboard) (Your Owner Account) |
 
 ---
 
-## 1. Signing In, Signing Out & Changing Your Admin Password
+## 1. Signing In, Evaluator Quick-Access Mode, Signing Out & Changing Your Password
 
 ### 1.1 How to Sign In Safely
 
 1. Open your browser and go to `https://<your-site-domain>/admin`.
-   - If you are not signed in yet, the website will automatically redirect you to `/admin/login`.
-2. Enter your **Owner Email Address** and **Password**.
-   - You can click the **eye icon** inside the password box to double-check your typing.
+   - If you are not signed in yet, the website automatically redirects you to `/admin/login`.
+2. Enter your **Owner Email Address** and **Password** (click the **eye icon** to verify your typing if needed).
 3. Click **Sign In to Owner Control Panel**.
-4. Once verified, your dashboard opens immediately. Your login session is protected by a secure, encrypted browser cookie (`HttpOnly`) that public visitors cannot access.
+4. Your visual workspace opens immediately, protected by an encrypted server cookie (`HttpOnly`) that public visitors cannot inspect or forge.
 
-> **Local Evaluation Note:** If you are testing offline on your computer without Supabase connected, your local test email and password are saved automatically inside `.local-data/LOCAL_OWNER_CREDENTIALS.txt` in the project folder.
+### 1.2 Understanding the `ENABLE_EVALUATOR_LOGIN_CARD` Quick-Access Helper
 
-### 1.2 How to Sign Out
+- During assignment evaluation or local sandbox testing, `/admin/login` can display an **Evaluator Quick-Access Credentials** helper card controlled at server runtime by the `ENABLE_EVALUATOR_LOGIN_CARD` environment variable (alongside `.local-data/LOCAL_OWNER_CREDENTIALS.txt` when testing offline without Supabase).
+- This lets a reviewer autofill or view the designated demo credentials in one click without hunting through local files.
+- **When transitioning to private commercial operation:** Set `ENABLE_EVALUATOR_LOGIN_CARD=false` (or remove it) inside your Netlify / Vercel **Environment Variables** panel and trigger a redeploy. The quick-access card disappears completely while your normal owner password login remains active.
 
-1. Look at the top-right bar (or sidebar footer on mobile) of the **Owner Control Panel (`/admin`)**.
-2. Click the **Sign Out** button.
-3. Always sign out when you finish editing—especially if you are using a shared office laptop.
+### 1.3 How to Sign Out & Rotate Your Password
 
-### 1.3 How to Change Your Admin Password
-
-Because your production account is owned directly by you in **Supabase Authentication** (so no outside developer ever holds a backdoor password):
-
-1. Log in to [https://supabase.com/dashboard](https://supabase.com/dashboard) using your owner account.
-2. Open your **Webnova Aura Enterprises** project.
-3. In the left sidebar, click **Authentication** → **Users**.
-4. Locate your owner email address in the list, click the **three-dots menu (`⋯`)** or open the user detail drawer, and choose **Send password recovery** (to reset via your email inbox) — *or* update the user password directly in the user detail menu.
-5. Follow the link or save your new password (use **at least 14 characters** combining letters, numbers, and symbols).
-6. Next time you open `/admin/login`, sign in with your new password.
+- **Sign Out:** Click **Sign Out** in the top bar (or mobile sidebar footer) of `/admin`. Always sign out on shared computers.
+- **Change Your Password (In-App or via Supabase):**
+  - You can update your password from the **Security / Access** tab inside `/admin`, *or* directly inside your owner-controlled [Supabase Dashboard](https://supabase.com/dashboard) → **Authentication** → **Users** → select your owner email → **Send password recovery** / update password (use **14+ characters** mixing letters, numbers, and symbols).
 
 ---
 
-## 2. Editing Brand Identity (Name, Wordmark, Tagline, Logo, Favicon & Colors)
+## 2. Navigating the Focused V2 Workspace (Cards, Slide-Overs & 3-Step Wizards)
 
-Open `/admin` and select the **Brand Identity** tab:
+Unlike cluttered spreadsheets or endless raw form pages, your V2 Owner Control Panel is organized around **focused visual cards and guided drawers**:
 
-1. **Official Brand Name (`officialName`):**
-   - Controls the official business name displayed in the navigation bar, footer, legal/privacy page, structured data for search engines, and default browser titles (default: `Webnova Aura Enterprises`).
-2. **Hero Wordmark (`heroWordmark`):**
-   - Controls the oversized display wordmark at the top of the homepage (default: `webnova`).
-3. **Brand Tagline (`tagline`):**
-   - A concise 1–2 sentence summary of what your agency builds, used in brand intros and search metadata fallbacks.
-4. **Navigation CTA Button Label (`navCtaLabel`):**
-   - Updates the action button in the top navigation bar (e.g., `Start a Project` or `Request a Quote`).
-5. **Primary & Secondary Accent Colors (`accentColor`, `secondaryAccent`):**
-   - Enter a 6-digit hex color code (for example `#FF5A36` for warm coral) or pick a shade.
-   - Because the site wires your selection straight into live CSS variables (`--brand-accent`), buttons, highlights, and interactive badges update across every page as soon as you click **Save**.
-6. **Logo URL & Favicon URL (`logoUrl`, `faviconUrl`):**
-   - Leave blank to use the crisp built-in Webnova wordmark badge and `/favicon.svg`.
-   - To use a custom SVG or PNG logo/favicon, upload the file to your Supabase public `media` bucket (or place it inside `/public`) and paste the URL (e.g., `/my-logo.svg` or `https://<project>.supabase.co/storage/v1/object/public/...`).
-7. **Copyright Line (`copyrightText`):**
-   - Updates the bottom legal copyright text across every page footer.
-8. Click **Save Changes** and open your homepage in a new tab to verify the result immediately!
+1. **Visual Collection Grids:** Services, Portfolio Concepts, Blog Posts, Testimonials, Process Steps, and FAQs appear as clean summary cards showing thumbnails, pastel accents, order position (`↑` / `↓`), and status badges (`Published` / `Draft` or `Visible` / `Hidden`).
+2. **Modal & Slide-Over Drawers:** Clicking **Edit** or **+ New** opens a focused slide-over drawer or modal editor so you only concentrate on one item at a time.
+3. **Guided 3-Step Creation Wizards:** Complex items (such as **Inner Service Architectures** and **Blog Articles**) break editing into **3 calm steps**—for example:
+   - *Step 1:* Core Headline, URL Slug, Category & Pastel Theme
+   - *Step 2:* Visual Media (pick from the **17 built-in featherweight `.webp` Studio Media Gallery visuals** or paste/upload a custom image URL) & Structured Sections / 4-Layer Architecture
+   - *Step 3:* Deliverables / Key Takeaways, Per-Item SEO Metadata & Publishing / Visibility Status
+4. **Instant Live Updates:** As soon as you click **Save**, Next.js revalidates your public routes so changes appear live across your website and HTML source immediately.
 
 ---
 
-## 3. Editing Page Headings, Paragraphs, CTAs & Privacy Notice
+## 3. Editing Brand Identity & Page Copy (Including Collage & Before/After Headings)
 
-Open `/admin` and select the **Pages & Copy** tab:
+### 3.1 Brand Identity (`Brand` Tab)
 
-1. **Homepage Hero Section:**
-   - Edit the **Hero Eyebrow Badge**, **Hero Introduction Paragraph**, **Primary & Secondary Button Labels**, and **Ribbon Drag / Scroll Hints**.
-2. **About Section & Core Principles:**
-   - Edit the **About Badge**, **Main Heading**, **Lead Summary**, **Body Paragraphs 1 & 2**, the **4 Guiding Principle Cards** (title, description, and pastel card background), and the **About Demonstration Disclaimer**.
-3. **Section Headers (Services, Portfolio, Process, FAQ, Contact, Bottom CTA Banner):**
-   - Each major section has an editable **Speech Badge**, **Heading**, and **Subtitle** so you can refine messaging anytime without changing page layout structure.
-4. **Privacy & Data Notice (`/privacy`):**
-   - Scroll to **Privacy Notice Title** and **Privacy Notice Body** to update your data-handling disclosure.
-   - *Tip:* When transitioning from a demonstration build to commercial client intake later, update this notice to reflect your live business contact email and data retention policy.
-5. Click **Save Changes**. Every page (`/`, `/about`, `/services`, `/portfolio`, `/process`, `/contact`, `/privacy`) updates immediately.
+1. **Official Brand Name (`officialName`):** Updates the navbar, footer, legal/privacy page, structured data, and default browser titles (default: `Webnova Aura Enterprises`).
+2. **Hero Wordmark (`heroWordmark`) & Tagline (`tagline`):** Controls the oversized homepage hero wordmark (`webnova`) and core agency summary.
+3. **Navigation CTA Label (`navCtaLabel`):** Text inside the top-right action button (e.g., `Start a Project`).
+4. **Primary & Secondary Accent Colors (`accentColor`, `secondaryAccent`):** Pick a 6-digit hex color (default `#FF5A36` coral) to update interactive highlights site-wide via live CSS custom properties.
+5. **Logo URL, Favicon URL & Copyright Text:** Customize branding assets or keep the crisp built-in Webnova monogram and `/favicon.svg`.
 
----
+### 3.2 Pages & Section Copy (`Pages & Copy` Tab)
 
-## 4. Managing Services & Portfolio Cards (Add, Edit, Reorder, Hide & Delete)
-
-### 4.1 Editing Services (`Services` Tab in `/admin`)
-
-Your website ships with four core capability cards (*Business Websites*, *Sales Funnels & Landing Pages*, *E-Commerce Storefront Setup*, and *Website Redesign, SEO & Maintenance*).
-
-- **Add a New Service:** Click **+ Add Service**, fill in the **Title**, **URL Slug**, **Sticker Pill Text**, **Short Summary**, **Full Description**, **Deliverables list** (one item per line), **Tags**, **Pastel Card Color** (`#FFE27A` yellow, `#CFE3FF` sky blue, `#FFD0E4` rose pink, or `#CDEFD9` mint green), and optional **Image URL**, then click **Save**.
-- **Edit an Existing Service:** Click into any field on the service card and click **Save Changes**.
-- **Reorder Services:** Use the **Move Up (`↑`) / Move Down (`↓`)** controls (or `Order Index` number) to change which service appears first on the homepage and `/services` page.
-- **Temporarily Hide a Service:** Toggle **Visible on Public Site** (`isVisible`) **OFF** and save. Hidden services stay safely stored in your dashboard so you can turn them back on later without re-typing anything.
-- **Delete a Service:** Click **Delete** on the card and confirm, then save.
-
-### 4.2 Editing Portfolio Concepts (`Portfolio` Tab in `/admin`)
-
-- **Important Honesty Rule for Demo Concepts:**
-  - Every fictional concept or studio prototype **must** carry the clear label:  
-    `Demo Concept — Not a Client Project`
-  - Never upload logos, screenshots, or case studies claiming work for real companies unless you have completed that real project and hold written client permission to showcase it.
-- **Add, Edit, Filter Category, Reorder, Hide, or Delete:**
-  - Works identically to Services! You can choose the **Category** (`Business Website`, `Landing Page & Funnel`, `E-Commerce Concept`, or `Redesign & UX`), edit the **Summary**, **Challenge**, **Solution**, **Deliverables**, **Architecture Note**, and **Pastel Color**, reorder with `↑` / `↓`, hide via the **Visible** toggle, or delete cards cleanly.
+- Edit headlines, badges, and subtitles for every homepage and inner-page block:
+  - **Homepage Hero** (eyebrow, intro, primary/secondary CTA buttons, ribbon drag hint)
+  - **Studio Craft Collage** (`studioCollageBadge`, `studioCollageHeading`, `studioCollageSubtitle`)
+  - **Interactive Redesign Before/After Comparison Slider** (`beforeAfterBadge`, `beforeAfterHeading`, `beforeAfterSubtitle`)
+  - **About Section & 4 Guiding Principles** (plus `aboutDemoDisclaimer`)
+  - **Services, Portfolio, Sample Testimonials, Blog Studio, Process, FAQ, Contact & Bottom Marquee CTA headers**
+  - **Privacy & Data Notice (`/privacy`)** (`privacyNoticeTitle` and `privacyNoticeBody`)
 
 ---
 
-## 5. Editing Process Steps, FAQs & Contact Details (Plus Going Live Later)
+## 4. Managing Services & Inner Service Architecture Pages (`/services/[slug]`)
 
-### 5.1 Process Steps (`Process` Tab in `/admin`)
+Your site ships with four core capabilities (*Conversion-Focused Business Websites*, *Sales Funnels & Landing Pages*, *E-Commerce Storefront Setup*, and *Website Redesign, SEO & Maintenance*). In V2, **every visible service automatically generates its own dedicated Inner Service Architecture page** at `/services/<slug>` (for example, `/services/business-websites`)!
 
-- Edit each stage's **Step Number** (`01`, `02`, …), **Phase Pill**, **Title**, **Description**, **Checklist Bullets**, and **Interactive Visual Stage Card** (`Stage Headline`, `Metric Pill`, and `Highlights`).
-- You can add new stages, reorder them, or toggle visibility on/off.
+Inside `/admin` → **Services**:
 
-### 5.2 Frequently Asked Questions (`FAQs` Tab in `/admin`)
-
-- Click **+ Add FAQ** to add new customer questions (e.g., pricing structures, payment milestones, hosting questions).
-- Edit **Category**, **Question**, and **Answer**, reorder items so your most important questions appear at the top, or toggle **Visible** off to archive seasonal questions.
-
-### 5.3 Contact Details & Transitioning from Demo Placeholders to Real Business Info (`Contact` Tab in `/admin`)
-
-By default, your site runs in **Demo Placeholder Mode** (`isDemoPlaceholderMode = ON`) so visitors and evaluators clearly see that `demo@example.com` and `+92 300 0000000 (DEMO)` are sample placeholders.
-
-**When you are ready to launch commercially with real business contact details:**
-
-1. Open `/admin` → **Contact Settings**.
-2. Replace `demo@example.com` with your real business email address (for example `hello@yourdomain.com`).
-3. Replace `+92 300 0000000 (DEMO)` with your verified business phone and WhatsApp number, and set **WhatsApp URL** to `https://wa.me/923XXXXXXXXX`.
-4. Replace `Sample location — Pakistan (DEMO)` and **Working Hours** with your real city/office policy and operating hours.
-5. Under **Social Links**, paste your real `https://linkedin.com/...`, `https://github.com/...`, or `https://instagram.com/...` profile URLs and uncheck **Placeholder** on each active social profile (delete or hide any platforms you do not use).
-6. Turn **Demo Placeholder Mode** **OFF**.
-   - Once turned off, your structured data (`JSON-LD`) will automatically include your verified public business email and real social profile links while still never inventing fake ratings or street addresses.
-7. Update the **Contact Demo Notice** and **Privacy Notice** under **Pages & Copy** to remove the evaluation-only placeholder banner, then click **Save Changes**.
+1. **Create or Edit via Wizard / Drawer:**
+   - **Card Summary Fields:** Title, clean URL `slug` (controls `/services/<slug>`), Sticker Pill, Short Summary, Full Description, Pastel Color (`#FFE27A`, `#CFE3FF`, `#FFD0E4`, `#CDEFD9`), Tags, Deliverables, and `.webp` Cover Visual.
+   - **Inner Blueprint Fields (`/services/[slug]`):**
+     - **Hero Tagline & Problem Statement:** Frames the business bottleneck your service solves.
+     - **4-Layer Architecture Model (`architectureLayers`):** Edit `LAYER 01` through `LAYER 04` titles, explanations, layer deliverables, and pastel accents.
+     - **Ideal For (`idealFor`) & Rollout Phases (`timelinePhases`):** Outline who the service fits best and how Phase 1 → Phase 3 progresses.
+     - **Service-Specific FAQs (`serviceFaqs`):** Add targeted Q&As rendered directly at the bottom of that service's blueprint page.
+2. **Reorder, Hide, or Delete:**
+   - Use **`↑` / `↓`** to reorder cards on `/` and `/services`.
+   - Toggle **Visible (`isVisible`) OFF** to temporarily unpublish both the service card and its `/services/[slug]` route (and remove it automatically from `/sitemap.xml`) without losing your written copy!
 
 ---
 
-## 6. Viewing, Triaging, Exporting (`.csv`) & Deleting Enquiries
+## 5. Publishing Articles with the Editorial Blog Studio (`/blog` & `/blog/[slug]`)
 
-Every message submitted through your website's **Contact & Enquiry Form** is validated and saved directly inside your protected database—even without any paid email notification plugin.
+Your built-in **Blog Publishing Studio** (`Blog` tab in `/admin`) lets you publish educational engineering guides, case notes, and studio announcements without external plugins.
 
-1. Sign in to `/admin` and open the **Enquiries Inbox** tab.
-2. **Review Submission Details:**
-   - Each row/card displays the sender's **Full Name**, **Email Address**, **Phone Number**, **Selected Service Interest**, **Target Timeline**, **Full Message**, **Privacy Consent confirmation**, and **Submission Date/Time**.
-3. **Triage Status (`New` → `In Progress` → `Closed`):**
-   - New submissions arrive marked **`New`**.
-   - When you reply to the lead from your email client or phone, switch its status dropdown to **`In Progress`**.
-   - Once the enquiry is resolved or scoped, mark it **`Closed`**. You can filter your inbox by status at any time.
-4. **Export Enquiries to Spreadsheet (`.csv`):**
-   - Click **Export CSV** at the top of the Enquiries tab.
-   - Your browser immediately downloads a clean `.csv` file compatible with **Microsoft Excel**, **Google Sheets**, and **LibreOffice Calc** for offline record-keeping or CRM import.
-5. **Delete Test or Spam Enquiries:**
-   - Click **Delete** next to any test or unwanted submission and confirm removal to keep your inbox tidy.
+### 5.1 How `Draft` vs. `Published` Privacy Works
 
----
+- **`Published` Status:**
+  - Appears immediately on the **`/blog`** hub (and homepage featured insights strip when **Featured** is toggled on).
+  - Accessible publicly at **`/blog/<slug>`** with full server-rendered article SEO tags.
+  - Automatically added to **`/sitemap.xml`** (priority `0.80`) for search engine discovery.
+- **`Draft` Status (Strict Public Privacy):**
+  - Completely hidden from `/blog` and the homepage.
+  - Excluded from `/sitemap.xml`.
+  - Returns **`HTTP 404 (Not Found)`** if an unauthenticated public visitor tries to guess or visit `/blog/<draft-slug>`!
+  - *Try it out:* Your site includes a seeded draft sample titled *"A 15-Minute Weekly Routine for Managing Enquiries, Blog Posts & JSON Backups"* (`slug: fifteen-minute-weekly-website-owner-routine`). Click **Publish Now** on its card inside `/admin` → **Blog Studio**, refresh `/blog`, and watch it go live instantly—then click **Revert to Draft** whenever you want it private again!
 
-## 7. Editing SEO Metadata, Indexing Controls & Connecting Google Search Console
+### 5.2 Creating or Editing an Article in 3 Easy Steps
 
-### 7.1 Updating Page Titles, Descriptions & Social Preview Cards (`SEO` Tab in `/admin`)
-
-1. Open `/admin` → **SEO & Indexing**.
-2. **Global / Homepage SEO:**
-   - **Site Title (`siteTitle`):** Appears in browser tabs and Google search headlines (aim for **50–60 characters**).
-   - **Meta Description (`metaDescription`):** Summary snippet shown beneath your link in search results (aim for **140–160 characters**).
-   - **Open Graph Title, Description & Image (`ogTitle`, `ogDescription`, `ogImageUrl`):** Controls the rich preview card shown when someone shares your link on WhatsApp, LinkedIn, Facebook, Slack, or X/Twitter (default artwork: `/og-webnova-demo.svg`, `1200 × 630 px`).
-   - **Canonical Base URL (`canonicalBase`):** Set this to your primary live HTTPS URL (for example `https://webnova-aura-demo.netlify.app` or your custom domain) with no trailing slash.
-3. **Per-Page SEO Overrides:**
-   - Customize individual `<title>` and `<meta name="description">` tags for `/about`, `/services`, `/portfolio`, `/process`, `/contact`, and `/privacy`.
-4. **Search Engine Indexing Switch (`allowIndexing`):**
-   - **ON (`true`):** Outputs `<meta name="robots" content="index, follow">` on public pages and allows search crawlers in `/robots.txt` (while always blocking `/admin` and `/api/`).
-   - **OFF (`false`):** Outputs `noindex, nofollow` across every page and sets `Disallow: /` in `/robots.txt`—handy if you want a private staging copy hidden from search engines!
-5. **How to Verify Your SEO Edits in Live HTML Source:**
-   - After clicking **Save**, open your homepage (`/`), right-click anywhere on the page, and choose **View Page Source** (`Ctrl+U` on Windows / `Cmd+Option+U` on Mac).
-   - Press `Ctrl+F` and search for your new title—you will see it rendered directly inside `<title>...</title>` and `<meta property="og:title" ...>` in the raw server HTML!
-
-### 7.2 Connecting Google Search Console & Submitting `/sitemap.xml` (Free / No Card)
-
-1. Make sure **Allow Search Engine Indexing** is turned **ON** in `/admin` → **SEO & Indexing**.
-2. Open [https://search.google.com/search-console](https://search.google.com/search-console) and sign in with your owner Google account (`PKR 0`, free forever).
-3. Click **Add Property** and choose **URL prefix** (e.g., `https://your-live-site.netlify.app`).
-   - *(If you later attach a custom domain like `example.com`, you can alternatively choose the **Domain** property option and verify via DNS TXT record.)*
-4. **Verify Ownership:**
-   - Select the **HTML tag** verification method (or DNS TXT if using your own domain).
-   - If you use DNS TXT on a custom domain, paste the TXT record into your domain registrar's DNS settings and click **Verify**.
-   - *(Note: Subdomains on `*.netlify.app` or `*.vercel.app` can also be verified using Google Analytics / HTML file placed in `/public` followed by a quick Git push.)*
-5. **Submit Your Dynamic Sitemap:**
-   - Once verified in Google Search Console, click **Sitemaps** in the left menu.
-   - Under **Add a new sitemap**, type:
-     ```text
-     sitemap.xml
-     ```
-   - Click **Submit**. Google Search Console will read `https://<your-site>/sitemap.xml` containing all 7 canonical public routes (`/`, `/about`, `/services`, `/portfolio`, `/process`, `/contact`, `/privacy`).
-
-> **Honest SEO & Ranking Expectation Notice:**  
-> Your website implements technical SEO best practices—fast server-rendered HTML, clean URLs, mobile responsiveness, semantic headings, valid `Organization` and `WebSite` JSON-LD structured data, `robots.txt`, and `sitemap.xml`. However, **whether, when, and where pages appear in Google search results depends entirely on Google's automated crawling systems, domain authority, content relevance, and market competition.** No developer or agency can truthfully guarantee instant indexing or a specific `#1` search ranking.
+1. Click **+ New Article** (or **Edit** on an existing post) inside `/admin` → **Blog Studio**:
+   - **Step 1 — Article Basics:** Enter the **Title**, **URL Slug**, **Category** (e.g., `Web Architecture`, `Conversion UX`, `Technical SEO`), **Excerpt**, **Reading Time**, **Author Name/Role/Avatar**, and **Pastel Card Surface**.
+   - **Step 2 — Cover Visual & Article Sections:** Pick a crisp `.webp` cover image from the Studio Media Gallery (or custom URL), add **Key Takeaways** bullets, and compose as many structured **Article Sections** as you need—each supporting a **Section Heading (`H2`)**, multi-paragraph **Body**, optional **Highlighted Callout Tip**, and optional **Inline Image**.
+   - **Step 3 — Tags, Article SEO & Status:** Add topic tags, customize **`seoTitle`** and **`seoDescription`** for Google/social sharing, toggle **Featured**, choose **`Draft`** or **`Published`**, and click **Save Article**.
 
 ---
 
-## 8. Backing Up Your Entire Website (`.json`), Restoring & Redeploying
+## 6. Managing Portfolio Concepts & the Sample Testimonials Layout Module
 
-Because free-tier cloud databases (such as Supabase Free) **do not include automated daily cloud backups** and **pause after 7 days of complete zero-traffic inactivity**, your Owner Control Panel includes a built-in **1-Click Full Backup & Restore** tool.
+### 6.1 Fictional Demo Portfolio Concepts (`Portfolio` Tab)
 
-### 8.1 Exporting a Full Site Backup (`.json`)
+- **Mandatory Honesty Rule:** Every fictional prototype or studio concept (*AuraClinic*, *VelvetCart*, *MetricFlow*, *CivicGrid*, or new concepts you add) **must** carry the visible badge:  
+  `Demo Concept — Not a Client Project`
+- Never claim commercial work for real external companies unless you completed the engagement and hold written client permission to showcase it.
+- Use the visual card manager and slide-over drawer to edit categories, `.webp` visuals, challenge/solution narratives, deliverables, and architecture notes, or reorder/hide cards anytime.
 
-1. Sign in to `/admin` and open the **Backup & Restore** tab.
-2. Click **Download Full JSON Backup**.
-3. Save the downloaded file (named e.g. `webnova-backup-2026-12-28.json`) in a safe folder on your computer or Google Drive.
-   - **Recommended Habit:** Download a fresh `.json` backup whenever you finish a major batch of content updates, and export an **Enquiries `.csv`** weekly.
+### 6.2 Sample Testimonials Layout Preview Module (`Testimonials` / `Pages & Copy` Tab)
 
-### 8.2 Restoring from a Backup File
+- Your homepage includes a Buzzy-style editorial quote carousel designed to preview how future verified client feedback will look.
+- **Strict Honesty Guardrail:** During demonstration mode, every card uses fictional personas (`Sample Persona 01–03 (Fictional)`) and displays the mandatory disclaimer badge:  
+  `Sample Layout Preview — Fictional Demo Placeholder`
+- **Owner Controls:**
+  - **Hide Entire Section in 1 Click:** Toggle **`showTestimonialsSection` OFF** if you prefer not to show any testimonial module until after your first commercial projects conclude.
+  - **Replace Later with Real Approved Quotes:** Once real clients give written permission to publish their authentic quotes, edit the cards in `/admin` and update `testimonialsDisclaimer` accordingly.
 
-1. Open `/admin` → **Backup & Restore**.
-2. Click **Choose Backup JSON File** and select a previously exported `webnova-backup-*.json` file.
-3. Review the preview summary and click **Restore Site Content**.
-4. Your brand settings, page copy, services, portfolio concepts, process stages, FAQs, contact settings, and SEO metadata are restored immediately.
+---
 
-### 8.3 Waking a Paused Free-Tier Database (Supabase 7-Day Inactivity Rule)
+## 7. Process Steps, FAQs, Contact Details & Enquiries Inbox
 
-- If nobody visits your demo website for **7 consecutive days**, Supabase Free Tier automatically pauses the database to save free cloud resources.
-- **How to wake it up in 1 minute (`PKR 0`):**
-  1. Log in to [https://supabase.com/dashboard](https://supabase.com/dashboard).
-  2. Click on your paused project and click **Restore project** (or **Unpause**).
-  3. Within ~60–90 seconds, your database and all saved content/enquiries come right back online with zero data loss!
-  4. *(Bonus resilience)* Even while a cloud database is temporarily unreachable, the public website gracefully falls back to safe default content rather than crashing with an ugly error screen.
+### 7.1 Process Steps & FAQs (`Process` and `FAQs` Tabs)
 
-### 8.4 Triggering a Redeploy on Netlify or Vercel (Only Needed After Code or Env Var Changes)
+- Add, edit, reorder (`↑` / `↓`), or hide your 4 delivery milestones and customer FAQ accordions via focused slide-over drawers.
 
-Everyday content, service, portfolio, FAQ, contact, and SEO edits in `/admin` **do NOT require a redeploy**—they go live immediately!  
-You only need to trigger a redeploy if you change an **Environment Variable** (such as `NEXT_PUBLIC_SITE_URL`) or push new code to GitHub:
+### 7.2 Contact Placeholders & Going Live Later (`Contact` Tab)
 
-- **On Netlify:** Log in to [https://app.netlify.com](https://app.netlify.com) → select your site → **Deploys** → **Trigger deploy** → **Deploy site**.
-- **On Vercel:** Log in to [https://vercel.com/dashboard](https://vercel.com/dashboard) → select your project → **Deployments** → click `⋯` on the latest deployment → **Redeploy**.
+By default, **Demo Placeholder Mode** (`isDemoPlaceholderMode = ON`) displays `demo@example.com` and `+92 300 0000000 (DEMO)` transparently. When launching commercially later:
+
+1. Replace `demo@example.com`, `+92 300 0000000 (DEMO)`, WhatsApp URL, location, working hours, and social profile URLs with your verified business details.
+2. Uncheck **Placeholder** on active social links and switch **Demo Placeholder Mode** **OFF** so `JSON-LD` structured data includes your verified business contact channels.
+3. Update the **Contact Demo Notice** and **Privacy Notice** under **Pages & Copy**, then click **Save**.
+
+### 7.3 Triaging, Exporting (`.csv`) & Deleting Enquiries (`Enquiries` Tab)
+
+1. Open `/admin` → **Enquiries Inbox** to inspect every validated form submission (Name, Email, Phone, Service Interest, Timeline, Message, Consent, and Timestamp).
+2. Update lead status from **`New`** → **`In Progress`** → **`Closed`** and filter by status pill.
+3. Click **Export CSV** anytime to download a clean spreadsheet for Excel or Google Sheets.
+4. Click **Delete** to remove test or unwanted entries cleanly.
+
+---
+
+## 8. SEO Metadata, Dynamic `/sitemap.xml` & Google Search Console
+
+### 8.1 Global, Per-Page (`/blog` Included!) & Per-Article SEO (`SEO` Tab)
+
+1. Open `/admin` → **SEO & Indexing** to edit:
+   - **Global / Homepage SEO:** `Site Title`, `Meta Description`, `Open Graph Title/Description/Image` (default `/og-webnova-demo.svg`), and `Canonical Base URL` (set to your live `https://...` domain without a trailing slash).
+   - **Per-Page SEO Overrides:** Customize individual `<title>` and `<meta name="description">` tags for `/about`, `/services`, `/portfolio`, **`/blog`**, `/process`, `/contact`, and `/privacy`. *(Individual blog posts and inner service pages also generate dedicated SSR titles and descriptions automatically!)*
+   - **Search Engine Indexing Switch (`allowIndexing`):** Keep **ON** so public pages output `index, follow` and `/robots.txt` allows crawling (while always blocking `/admin` and `/api/`), or switch **OFF** for private `noindex` staging.
+2. **Verify in Raw HTML Source:** After saving an SEO edit, open the page, press `Ctrl+U` (**View Page Source**), and confirm your updated `<title>` and `<meta>` tags appear directly in raw server-rendered HTML!
+
+### 8.2 Submitting Your Dynamic V2 `/sitemap.xml` to Google Search Console (`PKR 0`)
+
+1. Sign in to [https://search.google.com/search-console](https://search.google.com/search-console) (`PKR 0`, no card), add your live HTTPS URL property, and verify ownership.
+2. Open **Sitemaps** in the left sidebar, enter `sitemap.xml`, and click **Submit**.
+3. Your dynamic `/sitemap.xml` automatically indexes:
+   - All **8 core public pages** (`/`, `/about`, `/services`, `/portfolio`, `/blog`, `/process`, `/contact`, `/privacy`),
+   - Every **visible inner service blueprint** (`/services/<slug>`, priority `0.85`), and
+   - Every **`published` blog article** (`/blog/<slug>`, priority `0.80`)—while strictly excluding `draft` posts!
+
+> **Honest SEO & Ranking Notice:** Technical SEO best practices prepare your pages for clean crawling and social previews, but search indexing timing and ranking positions depend entirely on Google's algorithms, domain history, and market competition—never believe anyone promising instant `#1` rankings.
+
+---
+
+## 9. Full Site V2 Backups (`.json`), Restoring & Waking a Paused Free Database
+
+1. **Download a Full V2 Backup (`.json`):** Open `/admin` → **Backup & Restore** → click **Download Full JSON Backup** (`schemaVersion: "2.0.0"`, archiving all brand tokens, pages, inner service blueprints, portfolio concepts, published & draft blog posts, sample testimonials, process steps, FAQs, contact settings, SEO overrides, and enquiries). Save a copy locally or in Google Drive after major updates!
+2. **Restore in 1 Click:** Select any previously exported `webnova-backup-*.json` file (`v2.0.0` or `v1.0.0`) and click **Restore Site Content**.
+3. **Waking Supabase Free After 7 Days of Zero Traffic (`PKR 0`):** If your demo sits idle for 7 consecutive days, log in to [https://supabase.com/dashboard](https://supabase.com/dashboard), click **Restore project / Unpause**, and wait ~60 seconds. While paused, the public Next.js frontend safely falls back to default content so visitors never hit a crash screen.
+4. **When to Redeploy Netlify / Vercel:** Routine `/admin` edits and blog publications go live **instantly without redeploying**. Only trigger a redeploy in Netlify or Vercel after changing an environment variable (such as `NEXT_PUBLIC_SITE_URL` or `ENABLE_EVALUATOR_LOGIN_CARD`) or pushing new code to GitHub.

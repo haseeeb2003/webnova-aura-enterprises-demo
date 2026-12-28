@@ -6,6 +6,7 @@ export type SeoPageKey =
   | "about"
   | "services"
   | "portfolio"
+  | "blog"
   | "process"
   | "contact"
   | "privacy";
@@ -16,6 +17,7 @@ const PAGE_FALLBACK_TITLES: Record<Exclude<SeoPageKey, "home">, string> = {
   about: "About",
   services: "Services",
   portfolio: "Demo Concept Portfolio",
+  blog: "Studio Insights & Web Engineering Blog",
   process: "Process & FAQ",
   contact: "Contact & Enquiry Form (Demo)",
   privacy: "Demo Privacy Notice",

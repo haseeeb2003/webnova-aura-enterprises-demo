@@ -22,8 +22,9 @@ const PRIMARY_LINKS: NavLinkItem[] = [
   { label: "About", href: "/about", indexLabel: "02" },
   { label: "Services", href: "/services", indexLabel: "03" },
   { label: "Portfolio", href: "/portfolio", indexLabel: "04" },
-  { label: "Process & FAQ", href: "/process", indexLabel: "05" },
-  { label: "Contact", href: "/contact", indexLabel: "06" },
+  { label: "Insights", href: "/blog", indexLabel: "05" },
+  { label: "Process", href: "/process", indexLabel: "06" },
+  { label: "Contact", href: "/contact", indexLabel: "07" },
 ];
 
 function isRouteActive(activePath: string, href: string): boolean {
@@ -101,7 +102,7 @@ export function KringleNavbar({ brand, currentPath }: KringleNavbarProps) {
               {wordmark}®
             </span>
 
-            <span className="hidden xl:inline-flex items-center rounded-full bg-[#111111]/[0.05] border border-[#111111]/10 px-2.5 py-1 text-[11.5px] font-medium leading-none tracking-[-0.01em] text-[#4a4640]">
+            <span className="hidden xl:inline-flex items-center rounded-full bg-[#111111]/[0.05] border border-[#111111]/10 px-2.5 py-1 text-[11.5px] font-medium leading-none tracking-[-0.01em] text-[#4a4640] max-w-[215px] truncate">
               {officialName}
             </span>
           </Link>
@@ -109,7 +110,7 @@ export function KringleNavbar({ brand, currentPath }: KringleNavbarProps) {
           {/* Center Nav Links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-7 text-[14px] font-medium text-[#111111]"
+            className="hidden lg:flex items-center gap-4 xl:gap-5 2xl:gap-6 text-[13.5px] xl:text-[14px] font-medium text-[#111111] whitespace-nowrap"
           >
             {PRIMARY_LINKS.map((item) => {
               const active = isRouteActive(activePath, item.href);
@@ -137,7 +138,7 @@ export function KringleNavbar({ brand, currentPath }: KringleNavbarProps) {
             <Link
               href="/admin"
               aria-current={isRouteActive(activePath, "/admin") ? "page" : undefined}
-              className="relative inline-flex items-center gap-1.5 border-l border-[#111111]/15 pl-5 py-1 text-[13px] font-medium text-[#6e6a63] transition-colors duration-200 hover:text-[#111111]"
+              className="relative inline-flex items-center gap-1.5 border-l border-[#111111]/15 pl-3.5 xl:pl-4 py-1 text-[13px] font-medium text-[#6e6a63] transition-colors duration-200 hover:text-[#111111] whitespace-nowrap"
             >
               <svg
                 width="12"
@@ -321,7 +322,7 @@ export function KringleNavbar({ brand, currentPath }: KringleNavbarProps) {
             </div>
 
             {/* Large Display Navigation Links */}
-            <nav aria-label="Mobile navigation" className="my-6 flex flex-col gap-2">
+            <nav aria-label="Mobile navigation" className="my-5 flex flex-col gap-1.5">
               {PRIMARY_LINKS.map((item, idx) => {
                 const active = isRouteActive(activePath, item.href);
                 return (
@@ -339,13 +340,13 @@ export function KringleNavbar({ brand, currentPath }: KringleNavbarProps) {
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
                       aria-current={active ? "page" : undefined}
-                      className="group flex items-baseline justify-between border-b border-white/15 py-2.5 transition-colors hover:border-white/45"
+                      className="group flex items-baseline justify-between border-b border-white/15 py-2 transition-colors hover:border-white/45"
                     >
                       <span className="inline-flex items-center gap-3">
                         <span className="tnum text-[12px] font-medium text-white/65">
                           {item.indexLabel}
                         </span>
-                        <span className="font-display text-[30px] sm:text-[36px] font-bold leading-[1.08] tracking-[-0.03em] text-white transition-transform duration-200 group-hover:translate-x-1.5 motion-reduce:group-hover:transform-none">
+                        <span className="font-display text-[28px] sm:text-[34px] font-bold leading-[1.08] tracking-[-0.03em] text-white transition-transform duration-200 group-hover:translate-x-1.5 motion-reduce:group-hover:transform-none">
                           {item.label}
                         </span>
                       </span>

@@ -2,6 +2,8 @@ export type PastelSurface = "#FFE27A" | "#CFE3FF" | "#FFD0E4" | "#CDEFD9";
 
 export type EnquiryStatus = "new" | "in_progress" | "closed";
 
+export type BlogPostStatus = "published" | "draft";
+
 export interface BrandSettings {
   officialName: string; // Default: "Webnova Aura Enterprises"
   heroWordmark: string; // Default: "webnova"
@@ -21,6 +23,12 @@ export interface PageContent {
   heroSecondaryCtaLabel: string;
   heroDragHint: string;
   heroScrollLabel: string;
+  studioCollageBadge: string;
+  studioCollageHeading: string;
+  studioCollageSubtitle: string;
+  beforeAfterBadge: string;
+  beforeAfterHeading: string;
+  beforeAfterSubtitle: string;
   aboutBadge: string;
   aboutHeading: string;
   aboutLead: string;
@@ -35,6 +43,14 @@ export interface PageContent {
   portfolioHeading: string;
   portfolioSubtitle: string;
   portfolioDisclaimer: string;
+  showTestimonialsSection: boolean;
+  testimonialsBadge: string;
+  testimonialsHeading: string;
+  testimonialsSubtitle: string;
+  testimonialsDisclaimer: string;
+  blogBadge: string;
+  blogHeading: string;
+  blogSubtitle: string;
   processBadge: string;
   processHeading: string;
   processSubtitle: string;
@@ -54,6 +70,25 @@ export interface PageContent {
   footerTagline: string;
 }
 
+export interface ServiceArchitectureLayer {
+  layerCode: string;
+  title: string;
+  description: string;
+  deliverables: string[];
+  accentBg: PastelSurface;
+}
+
+export interface ServiceTimelinePhase {
+  phase: string;
+  title: string;
+  outcome: string;
+}
+
+export interface ServiceFaqEntry {
+  question: string;
+  answer: string;
+}
+
 export interface ServiceItem {
   id: string;
   slug: string;
@@ -68,6 +103,12 @@ export interface ServiceItem {
   tags: string[];
   imageUrl: string;
   visualTheme: "websites" | "funnels" | "ecommerce" | "redesign" | "custom";
+  heroTagline?: string;
+  problemStatement?: string;
+  architectureLayers?: ServiceArchitectureLayer[];
+  idealFor?: string[];
+  timelinePhases?: ServiceTimelinePhase[];
+  serviceFaqs?: ServiceFaqEntry[];
 }
 
 export interface PortfolioItem {
@@ -85,6 +126,51 @@ export interface PortfolioItem {
   deliverables: string[];
   architectureNote: string;
   imageUrl: string;
+}
+
+export interface BlogArticleSection {
+  id: string;
+  heading: string;
+  body: string;
+  callout?: string;
+  image?: string;
+}
+
+export interface BlogPostItem {
+  id: string;
+  slug: string;
+  orderIndex: number;
+  status: BlogPostStatus; // "published" | "draft"
+  isFeatured: boolean;
+  title: string;
+  excerpt: string;
+  category: string;
+  pastelBg: PastelSurface;
+  coverImage: string;
+  authorName: string;
+  authorRole: string;
+  authorAvatar: string;
+  readingTime: string;
+  publishedAt: string;
+  updatedAt: string;
+  tags: string[];
+  keyTakeaways: string[];
+  sections: BlogArticleSection[];
+  seoTitle: string;
+  seoDescription: string;
+}
+
+export interface TestimonialItem {
+  id: string;
+  orderIndex: number;
+  isVisible: boolean;
+  quote: string;
+  authorName: string;
+  authorRole: string;
+  conceptContext: string;
+  avatarUrl: string;
+  pastelBg: PastelSurface;
+  sampleBadge: string; // Mandatory: "Sample Layout Preview — Fictional Demo Placeholder"
 }
 
 export interface ProcessStep {
@@ -149,6 +235,7 @@ export interface SeoSettings {
     about?: PageSeoOverride;
     services?: PageSeoOverride;
     portfolio?: PageSeoOverride;
+    blog?: PageSeoOverride;
     process?: PageSeoOverride;
     contact?: PageSeoOverride;
     privacy?: PageSeoOverride;
@@ -180,6 +267,8 @@ export interface SiteContentBundle {
   pages: PageContent;
   services: ServiceItem[];
   portfolio: PortfolioItem[];
+  blogPosts: BlogPostItem[];
+  testimonials: TestimonialItem[];
   processSteps: ProcessStep[];
   faqs: FaqItem[];
   contact: ContactSettings;
@@ -190,5 +279,5 @@ export interface SiteContentBundle {
 export interface FullSiteBackup extends SiteContentBundle {
   enquiries: EnquiryItem[];
   exportedAt: string;
-  schemaVersion: "1.0.0";
+  schemaVersion: "2.0.0" | "1.0.0";
 }

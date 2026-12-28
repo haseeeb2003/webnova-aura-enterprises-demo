@@ -4,6 +4,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 import { KringleNavbar } from "@/components/layout/KringleNavbar";
 import { ContactEnquirySection } from "@/components/sections/ContactEnquirySection";
 import { FaqAccordionSection } from "@/components/sections/FaqAccordionSection";
+import { FeaturedBlogsStrip } from "@/components/blog/FeaturedBlogsStrip";
 import { BuzzyFooter } from "@/components/layout/BuzzyFooter";
 
 export const dynamic = "force-dynamic";
@@ -28,6 +29,7 @@ export default async function ContactPage() {
           standalone
         />
         <FaqAccordionSection pages={bundle.pages} faqs={bundle.faqs} />
+        <FeaturedBlogsStrip pages={bundle.pages} posts={bundle.blogPosts} limit={3} />
       </main>
       <BuzzyFooter
         brand={bundle.brand}

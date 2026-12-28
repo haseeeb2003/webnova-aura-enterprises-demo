@@ -74,7 +74,7 @@ const FALLBACK_CONCEPTS: Omit<RibbonCardItem, "motifIndex">[] = [
     category: "Editable System",
     pastelBg: "#FFE27A",
     demoBadge: "Demo Concept — Not a Client Project",
-    imageUrl: "",
+    imageUrl: "/images/services/business-websites.webp",
     metricChip: "SSR + RLS",
   },
   {
@@ -84,7 +84,7 @@ const FALLBACK_CONCEPTS: Omit<RibbonCardItem, "motifIndex">[] = [
     category: "Landing System",
     pastelBg: "#CFE3FF",
     demoBadge: "Demo Concept — Not a Client Project",
-    imageUrl: "",
+    imageUrl: "/images/services/landing-funnels.webp",
     metricChip: "Mobile-First",
   },
   {
@@ -94,7 +94,7 @@ const FALLBACK_CONCEPTS: Omit<RibbonCardItem, "motifIndex">[] = [
     category: "E-Commerce Concept",
     pastelBg: "#FFD0E4",
     demoBadge: "Demo Concept — Not a Client Project",
-    imageUrl: "",
+    imageUrl: "/images/services/ecommerce-storefront.webp",
     metricChip: "Storefront UX",
   },
   {
@@ -104,7 +104,7 @@ const FALLBACK_CONCEPTS: Omit<RibbonCardItem, "motifIndex">[] = [
     category: "Redesign & UX",
     pastelBg: "#CDEFD9",
     demoBadge: "Demo Concept — Not a Client Project",
-    imageUrl: "",
+    imageUrl: "/images/services/redesign-seo.webp",
     metricChip: "Core Vitals",
   },
   {
@@ -114,7 +114,7 @@ const FALLBACK_CONCEPTS: Omit<RibbonCardItem, "motifIndex">[] = [
     category: "Business Website",
     pastelBg: "#CFE3FF",
     demoBadge: "Demo Concept — Not a Client Project",
-    imageUrl: "",
+    imageUrl: "/images/portfolio/auraclinic.webp",
     metricChip: "Intake UI",
   },
   {
@@ -124,7 +124,7 @@ const FALLBACK_CONCEPTS: Omit<RibbonCardItem, "motifIndex">[] = [
     category: "Landing Page & Funnel",
     pastelBg: "#FFE27A",
     demoBadge: "Demo Concept — Not a Client Project",
-    imageUrl: "",
+    imageUrl: "/images/portfolio/metricflow.webp",
     metricChip: "4-Stage Flow",
   },
 ];
@@ -653,14 +653,19 @@ export function KringleRibbonHero({
             </span>
           </div>
 
-          {/* Card Visual Preview Miniature */}
+          {/* Card Visual Preview Miniature Photography Strip */}
           {card.imageUrl?.trim() ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={card.imageUrl}
-              alt=""
-              className="h-8 sm:h-10 w-full rounded-lg object-cover border border-[#141414]/10 mb-2"
-            />
+            <div className="relative h-10 sm:h-12 lg:h-[52px] w-full rounded-[11px] overflow-hidden bg-white/85 border border-[#141414]/12 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] mb-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={card.imageUrl}
+                alt={`${card.shortTitle} — ${card.demoBadge}`}
+                loading="lazy"
+                draggable={false}
+                className="w-full h-full object-cover select-none"
+              />
+              <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-[#141414]/[0.08] rounded-[11px]" />
+            </div>
           ) : (
             <div className="mb-2">
               <MiniConceptWireframe motifIndex={card.motifIndex} />
@@ -691,7 +696,10 @@ export function KringleRibbonHero({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden"
       >
-        <div className="h-[440px] w-[760px] rounded-full bg-gradient-to-tr from-[#FFFCF3]/80 via-white/45 to-[#FFE27A]/20 blur-3xl" />
+        <div className="absolute -top-20 -left-16 h-[340px] w-[420px] rounded-full bg-[#FFE27A]/30 blur-3xl" />
+        <div className="absolute top-1/4 -right-20 h-[320px] w-[380px] rounded-full bg-[#FF5A36]/15 blur-3xl" />
+        <div className="absolute -bottom-20 left-1/4 h-[300px] w-[420px] rounded-full bg-[#CFE3FF]/30 blur-3xl" />
+        <div className="h-[440px] w-[760px] rounded-full bg-gradient-to-tr from-[#FFFCF3]/85 via-white/50 to-[#CDEFD9]/30 blur-3xl" />
         <svg
           viewBox="0 0 1000 420"
           fill="none"

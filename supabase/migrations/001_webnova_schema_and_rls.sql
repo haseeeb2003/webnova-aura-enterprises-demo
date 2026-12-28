@@ -56,6 +56,23 @@ create table if not exists public.faq_items (
   updated_at timestamptz not null default now()
 );
 
+create table if not exists public.blog_posts (
+  id text primary key,
+  slug text not null,
+  order_index int not null default 1,
+  status text not null default 'published' check (status in ('published', 'draft')),
+  payload jsonb not null,
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.testimonials (
+  id text primary key,
+  order_index int not null default 1,
+  is_visible boolean not null default true,
+  payload jsonb not null,
+  updated_at timestamptz not null default now()
+);
+
 create table if not exists public.enquiries (
   id uuid primary key default gen_random_uuid(),
   full_name text not null,
@@ -73,6 +90,9 @@ create index if not exists idx_services_order on public.services (order_index as
 create index if not exists idx_portfolio_items_order on public.portfolio_items (order_index asc);
 create index if not exists idx_process_steps_order on public.process_steps (order_index asc);
 create index if not exists idx_faq_items_order on public.faq_items (order_index asc);
+create index if not exists idx_blog_posts_order on public.blog_posts (order_index asc);
+create index if not exists idx_blog_posts_slug on public.blog_posts (slug);
+create index if not exists idx_testimonials_order on public.testimonials (order_index asc);
 create index if not exists idx_enquiries_created_at on public.enquiries (created_at desc);
 
 -- -----------------------------------------------------------------------------
@@ -190,6 +210,8 @@ alter table public.services enable row level security;
 alter table public.portfolio_items enable row level security;
 alter table public.process_steps enable row level security;
 alter table public.faq_items enable row level security;
+alter table public.blog_posts enable row level security;
+alter table public.testimonials enable row level security;
 alter table public.enquiries enable row level security;
 
 -- CRITICAL SECURITY: anon has ZERO privilege on public.admin_users and
@@ -211,6 +233,12 @@ grant insert, update, delete on table public.process_steps to authenticated;
 
 grant select on table public.faq_items to anon, authenticated;
 grant insert, update, delete on table public.faq_items to authenticated;
+
+grant select on table public.blog_posts to anon, authenticated;
+grant insert, update, delete on table public.blog_posts to authenticated;
+
+grant select on table public.testimonials to anon, authenticated;
+grant insert, update, delete on table public.testimonials to authenticated;
 
 revoke all on table public.enquiries from anon;
 grant insert on table public.enquiries to anon;
@@ -396,6 +424,66 @@ create policy "faq_items_admin_update"
 drop policy if exists "faq_items_admin_delete" on public.faq_items;
 create policy "faq_items_admin_delete"
   on public.faq_items
+  for delete
+  to authenticated
+  using (public.is_webnova_admin());
+
+-- 4.6b public.blog_posts (public read ONLY published posts; admin full CRUD over published + drafts)
+drop policy if exists "blog_posts_public_select" on public.blog_posts;
+create policy "blog_posts_public_select"
+  on public.blog_posts
+  for select
+  to anon, authenticated
+  using (status = 'published' or public.is_webnova_admin());
+
+drop policy if exists "blog_posts_admin_insert" on public.blog_posts;
+create policy "blog_posts_admin_insert"
+  on public.blog_posts
+  for insert
+  to authenticated
+  with check (public.is_webnova_admin());
+
+drop policy if exists "blog_posts_admin_update" on public.blog_posts;
+create policy "blog_posts_admin_update"
+  on public.blog_posts
+  for update
+  to authenticated
+  using (public.is_webnova_admin())
+  with check (public.is_webnova_admin());
+
+drop policy if exists "blog_posts_admin_delete" on public.blog_posts;
+create policy "blog_posts_admin_delete"
+  on public.blog_posts
+  for delete
+  to authenticated
+  using (public.is_webnova_admin());
+
+-- 4.6c public.testimonials (public read visible sample layout cards OR admin; admin write)
+drop policy if exists "testimonials_public_select" on public.testimonials;
+create policy "testimonials_public_select"
+  on public.testimonials
+  for select
+  to anon, authenticated
+  using (is_visible = true or public.is_webnova_admin());
+
+drop policy if exists "testimonials_admin_insert" on public.testimonials;
+create policy "testimonials_admin_insert"
+  on public.testimonials
+  for insert
+  to authenticated
+  with check (public.is_webnova_admin());
+
+drop policy if exists "testimonials_admin_update" on public.testimonials;
+create policy "testimonials_admin_update"
+  on public.testimonials
+  for update
+  to authenticated
+  using (public.is_webnova_admin())
+  with check (public.is_webnova_admin());
+
+drop policy if exists "testimonials_admin_delete" on public.testimonials;
+create policy "testimonials_admin_delete"
+  on public.testimonials
   for delete
   to authenticated
   using (public.is_webnova_admin());

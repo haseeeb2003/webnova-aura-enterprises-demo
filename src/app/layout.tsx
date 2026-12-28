@@ -4,6 +4,7 @@ import "./globals.css";
 import { getSiteContent } from "@/lib/cms/repository";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { JsonLdScript } from "@/components/seo/JsonLdScript";
+import { AmbientColorCanvas } from "@/components/ui/AmbientColorCanvas";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -66,7 +67,8 @@ export default async function RootLayout({
         <link rel="icon" href={faviconHref} />
         <JsonLdScript bundle={bundle} />
       </head>
-      <body className="font-sans bg-cream text-ink antialiased selection:bg-[#FFE27A] selection:text-[#141414]">
+      <body className="relative font-sans bg-cream text-ink antialiased selection:bg-[#FFE27A] selection:text-[#141414]">
+        <AmbientColorCanvas variant="fixed" />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-[#141414] focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
