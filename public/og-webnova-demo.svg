@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#EFEDE8"/>
+  <rect x="40" y="40" width="1120" height="550" rx="36" fill="#FAF8F4" stroke="#141414" stroke-opacity="0.10" stroke-width="2"/>
+  <rect x="90" y="92" width="380" height="44" rx="22" fill="#FFE27A"/>
+  <circle cx="114" cy="114" r="6" fill="#FF5A36"/>
+  <text x="132" y="120" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#141414">WEBNOVA AURA ENTERPRISES · DEMO</text>
+  <text x="88" y="275" font-family="system-ui, -apple-system, sans-serif" font-size="108" font-weight="800" letter-spacing="-4" fill="#141414">webnova</text>
+  <text x="90" y="355" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="600" fill="#4A4640">Responsive Web Engineering, Funnels &amp; Editable Owner CMS</text>
+  <rect x="90" y="430" width="210" height="54" rx="27" fill="#FF5A36"/>
+  <text x="132" y="464" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Business Sites</text>
+  <rect x="316" y="430" width="210" height="54" rx="27" fill="#CFE3FF"/>
+  <text x="355" y="464" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#141414">Sales Funnels</text>
+  <rect x="542" y="430" width="210" height="54" rx="27" fill="#FFD0E4"/>
+  <text x="582" y="464" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#141414">E-Commerce</text>
+  <rect x="768" y="430" width="240" height="54" rx="27" fill="#CDEFD9"/>
+  <text x="802" y="464" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#141414">Owner Dashboard</text>
+</svg>

@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-accent: #ff5a36;
+  --brand-accent-strong: #ff4d1a;
+  --bg-cream: #faf8f4;
+  --bg-hero: #efede8;
+  --ink-primary: #141414;
+  --ink-secondary: #4a4640;
+  --ink-muted: #8c877e;
+  --border-hairline: rgba(20, 20, 20, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-cream);
+  color: var(--ink-primary);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--ink-primary);
+  font-feature-settings: "cv03" on, "cv04" on, "cv09" on, "cv11" on;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Visible, accessible keyboard focus across every interactive control */
+:focus-visible {
+  outline: 2.5px solid var(--brand-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Buzzy Speech-Bubble Rolling Text Pill CTA Micro-interaction */
+.rolling-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border-radius: 999px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rolling-pill-track {
+  position: relative;
+  display: inline-block;
+  height: 1.25em;
+  line-height: 1.25em;
+  overflow: hidden;
+}
+
+.rolling-pill-inner {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rolling-pill:hover .rolling-pill-inner,
+.rolling-pill:focus-visible .rolling-pill-inner {
+  transform: translateY(-50%);
+}
+
+.rolling-pill-tail {
+  position: absolute;
+  bottom: -9px;
+  left: 20px;
+  opacity: 0;
+  transform: translateY(-4px) scale(0.85);
+  transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.rolling-pill:hover .rolling-pill-tail {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Continuous vertical marquee for Final Coral CTA (-6deg tilted reel columns) */
+@keyframes marqueeUp {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes marqueeDown {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+.animate-marquee-up {
+  animation: marqueeUp 26s linear infinite;
+}
+
+.animate-marquee-down {
+  animation: marqueeDown 30s linear infinite;
+}
+
+@keyframes gentleBounceY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.animate-scroll-bounce {
+  animation: gentleBounceY 2s ease-in-out infinite;
+}
+
+/* Tabular numbers utility for 01-04 step indices */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Respect prefers-reduced-motion strictly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee-up,
+  .animate-marquee-down,
+  .animate-scroll-bounce {
+    animation: none !important;
+  }
+  .rolling-pill-inner,
+  .rolling-pill,
+  .rolling-pill-tail {
+    transition: none !important;
+  }
+  .rolling-pill:hover .rolling-pill-inner {
+    transform: none !important;
+  }
+}
